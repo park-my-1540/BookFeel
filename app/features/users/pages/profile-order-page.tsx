@@ -10,7 +10,7 @@ import BookNoResult from "~/features/books/components/BookNoResult";
 import { OrderCard } from "~/features/orders/component/OrderCard";
 import { getOrders } from "~/features/orders/queries";
 import type { Order } from "~/features/orders/type";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { getLoggedInUserId } from "../queries";
 import type { Route } from "./+types/profile-order-page";
 

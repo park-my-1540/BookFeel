@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar";
 import { Button, buttonVariants } from "~/components/ui/button";
 import { Caption, Title1 } from "~/components/ui/Typography";
 import { cn } from "~/lib/utils";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { getUserProfile } from "../queries";
 import type { Route } from "./+types/profile-layout";
 

@@ -5,7 +5,7 @@ import BreadComp from "~/components/common/BreadComp";
 import { Button } from "~/components/ui/button";
 import InputPair from "~/components/ui/input-pair";
 import { getLoggedInUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { createPlaylist } from "../queries";
 import type { Route } from "./+types/submit-playlist-page";
 

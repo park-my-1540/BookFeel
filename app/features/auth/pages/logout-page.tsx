@@ -1,5 +1,5 @@
 import type { Route } from "./+types/join-page";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { redirect } from "react-router";
 
 export const loader = async ({ request }: Route.LoaderArgs) => {

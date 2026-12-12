@@ -1,7 +1,7 @@
 export const shouldRevalidate = () => false;
 import type { BookCardItem } from "~/features/books/type";
 import { getUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { clearItem, deleteItem, insertItem } from "../mutaions";
 import type { Route } from "../pages/+types/shoppingcart-page";
 import { getShoppingCart } from "../queries";

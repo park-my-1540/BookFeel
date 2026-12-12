@@ -3,7 +3,7 @@ import SortingDropMenu from "~/components/common/SortingMenu";
 import { Heading2 } from "~/components/ui/Typography";
 import { Button } from "~/components/ui/button";
 import { getLoggedInUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { PlaylistCard } from "../components/PlaylistCard";
 import { deletePlaylist, getPlaylists } from "../queries";
 import type { Route } from "./+types/playlist-page";

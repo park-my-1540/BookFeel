@@ -5,7 +5,7 @@ import { Button } from "~/components/ui/button";
 import { Heading2 } from "~/components/ui/Typography";
 import BookNoResult from "~/features/books/components/BookNoResult";
 import { getUserProfileById } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import CartList from "../components/CartList";
 import PaymentSection from "../components/PaymentSection";
 import { useShoppingCart } from "../hooks/useShoppingCart";

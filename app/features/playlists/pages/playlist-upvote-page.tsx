@@ -1,4 +1,4 @@
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { getLoggedInUserId } from "~/features/users/queries";
 import { togglePlaylistUpvote } from "../queries";
 import type { Route } from "./+types/playlist-upvote-page";

@@ -6,7 +6,7 @@ import { Heading2, Title2 } from "~/components/ui/Typography";
 import BookNoResult from "~/features/books/components/BookNoResult";
 import { getLoggedInUserId } from "~/features/users/queries";
 import { cn } from "~/lib/utils";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { PostCard } from "../components/post-card";
 import { deletePost } from "../mutations";
 import { getPosts, getTopics } from "../queries";

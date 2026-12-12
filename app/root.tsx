@@ -11,7 +11,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import Navigation from "./components/navigation";
 import { getUserProfileById } from "./features/users/queries";
-import { makeSSRClient } from "./supa-client";
+import { makeSSRClient } from "./supa-client.server";
 
 export const meta: Route.MetaFunction = () => [{ title: "Page & Play" }];
 

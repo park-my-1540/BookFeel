@@ -13,7 +13,7 @@ import { Button } from "~/components/ui/button";
 import InputPair from "~/components/ui/input-pair";
 import { Heading1 } from "~/components/ui/Typography";
 import { getLoggedInUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { createPost } from "../mutations";
 import { getTopics } from "../queries";
 import type { Route } from "./+types/submit-post-page";

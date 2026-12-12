@@ -6,7 +6,7 @@ import { Button } from "~/components/ui/button";
 import { Body1, Title1 } from "~/components/ui/Typography";
 import { useShoppingCart } from "~/features/shoppingcart/hooks/useShoppingCart";
 import { getUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { createOrders } from "../mutations";
 import type { Route } from "./+types/payment-success-page";
 

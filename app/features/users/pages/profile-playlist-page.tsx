@@ -1,6 +1,6 @@
 import { PlaylistCard } from "~/features/playlists/components/PlaylistCard";
 import { getUserPlaylists } from "~/features/playlists/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { getUserId } from "../queries";
 import type { Route } from "./+types/profile-playlist-page";
 

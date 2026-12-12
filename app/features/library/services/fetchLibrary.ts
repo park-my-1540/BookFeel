@@ -21,6 +21,12 @@
  */
 
 type Lib = { libCode: string; libName: string; address?: string | null };
+export type LibraryAvailability = Lib & {
+  hasBook: boolean;
+  loanAvailable: boolean;
+  _error?: boolean;
+};
+
 type Query = { isbn: string; region: string; dtl_region?: string | null };
 
 export const fetchLibSrchByBook = async ({
@@ -79,10 +85,10 @@ export const fetchBookExists = async ({
 }: {
   libCode: Lib[];
   isbn: string;
-}): Promise<{ hasBook: boolean; loanAvailable: boolean }[]> => {
+}): Promise<LibraryAvailability[]> => {
   const limit = pLimit(6);
   const items = await Promise.all(
-    libCode.map((lib: any) =>
+    libCode.map((lib) =>
       limit(async () => {
         const url = new URL(
           `${process.env.NEXT_PUBLIC_DATA4LIB_BASE}/bookExist`
@@ -116,7 +122,7 @@ export const fetchBookExists = async ({
   );
 
   // 3) 정렬: 대출 가능 우선 → 소장만 → 이름순
-  items.sort((a: any, b: any) => {
+  items.sort((a, b) => {
     const aScore = a.loanAvailable ? 0 : a.hasBook ? 1 : 2;
     const bScore = b.loanAvailable ? 0 : b.hasBook ? 1 : 2;
     if (aScore !== bScore) return aScore - bScore;

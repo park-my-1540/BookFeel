@@ -1,4 +1,4 @@
-import { adminClient } from "~/supa-client";
+import { adminClient } from "~/supa-client.server";
 import { resetUsedGemini } from "../mutaions";
 import type { Route } from "./+types/resetUsed";
 

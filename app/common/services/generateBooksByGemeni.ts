@@ -3,7 +3,7 @@ import { keywordPrompt } from "~/features/books/prompts";
 import { booksByKeyword } from "~/features/books/services/fetchBooks";
 import { insertIdeasByUser } from "~/features/ideas/mutaions";
 import { canUseGemini } from "~/features/ideas/queries";
-import { adminClient } from "~/supa-client";
+import { adminClient } from "~/supa-client.server";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const MODEL_NAME = "gemini-1.5-flash-8b-latest"; // 또는 gemini-pro 등
