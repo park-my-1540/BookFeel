@@ -63,7 +63,7 @@ export async function publishReceipt({ event, dryRun, repository, api }) {
 
   const result = review.has_any_findings
     ? "**지적 사항 있음** — Codex가 남긴 리뷰와 변경 파일의 댓글을 확인해 주세요."
-    : "**지적 사항 없음** — Codex가 이 커밋에서 수정이 필요한 항목을 발견하지 않았어요.";
+    : "**지적 0건. 머지해도 좋습니다.**";
   const summaryUrl = `https://github.com/${repository}/pull/${pr}#issuecomment-${commentId}`;
   const body = [
     receiptMarker,
