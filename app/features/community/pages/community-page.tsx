@@ -1,22 +1,35 @@
-import { data, Form, Link, redirect, useSearchParams } from "react-router";
+import { ChevronLeft, ChevronRight, PenLine, Search } from "lucide-react";
+import { data, Form, Link, redirect } from "react-router";
 import { z } from "zod";
-import SortingDropMenu from "~/components/common/SortingMenu";
 import { Button } from "~/components/ui/button";
-import { Heading2, Title2 } from "~/components/ui/Typography";
-import BookNoResult from "~/features/books/components/BookNoResult";
 import { getLoggedInUserId } from "~/features/users/queries";
-import { cn } from "~/lib/utils";
 import { makeSSRClient } from "~/supa-client";
 import { PostCard } from "../components/post-card";
 import { deletePost } from "../mutations";
-import { getPosts, getTopics } from "../queries";
+import { COMMUNITY_PAGE_SIZE, getPosts, getTopics } from "../queries";
 import type { Route } from "./+types/community-page";
 
 const searchParamsSchema = z.object({
-  sorting: z.enum(["newest", "popular"]).optional().default("newest"),
-  keyword: z.string().optional(),
+  sorting: z
+    .enum(["newest", "popular", "discussed"])
+    .catch("newest")
+    .default("newest"),
+  keyword: z.string().trim().max(100).optional(),
   topic: z.string().optional(),
+  page: z.coerce.number().int().min(1).max(10000).catch(1).default(1),
 });
+type Filters = z.output<typeof searchParamsSchema>;
+
+function communityUrl(filters: Filters) {
+  const params = new URLSearchParams();
+  if (filters.keyword) params.set("keyword", filters.keyword);
+  if (filters.topic) params.set("topic", filters.topic);
+  if (filters.sorting !== "newest") params.set("sorting", filters.sorting);
+  if (filters.page > 1) params.set("page", String(filters.page));
+  const query = params.toString();
+  return query ? `/community?${query}` : "/community";
+}
+
 export const action = async ({ request }: Route.LoaderArgs) => {
   const { client } = makeSSRClient(request);
   const userId = await getLoggedInUserId(client);
@@ -49,90 +62,192 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   }
   const { client } = makeSSRClient(request);
 
-  const [topics, posts] = await Promise.all([
+  const [topics, result] = await Promise.all([
     getTopics(client),
-    getPosts(client, {
-      sorting: parsedData.sorting,
-      topic: parsedData.topic,
-      keyword: parsedData.keyword,
-    }),
+    getPosts(client, parsedData),
   ]);
+  const lastPage = Math.max(1, Math.ceil(result.total / COMMUNITY_PAGE_SIZE));
+  if (
+    parsedData.page > lastPage ||
+    (result.outOfRange && parsedData.page > 1)
+  ) {
+    return redirect(
+      communityUrl({
+        ...parsedData,
+        page: lastPage < parsedData.page ? lastPage : 1,
+      })
+    );
+  }
 
-  return { topics, posts };
+  return { topics, ...result, filters: parsedData, lastPage };
 };
 
 export const meta: Route.MetaFunction = () => [{ title: "커뮤니티" }];
 
 export default function CommunityPage({ loaderData }: Route.ComponentProps) {
-  const [searchParams] = useSearchParams();
-  const currentTopic = searchParams.get("topic");
+  const { topics, posts, total, filters, lastPage } = loaderData;
+  const { keyword, sorting, topic, page } = filters;
+  const hasFilters = Boolean(keyword || topic || sorting !== "newest");
+
   return (
-    <div className="w-full px-lg pb-md">
-      <Heading2>Community</Heading2>
-      <div className="grid gap-6 lg:grid-cols-6 lg:gap-10">
-        <div className="order-2 min-w-0 space-y-6 lg:order-1 lg:col-span-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="space-y-5 w-full">
-              <SortingDropMenu />
-              <Form className="w-full max-w-lg">
-                <input
-                  type="text"
-                  className="p-3 w-full bg-gray rounded-md"
-                  name="keyword"
-                  placeholder="검색어를 입력해주세요."
-                />
-              </Form>
-            </div>
-            <Button asChild>
-              <Link to="/community/create">글 올리기</Link>
-            </Button>
-          </div>
-          <div className="space-y-5">
-            {loaderData.posts?.length > 0 ? (
-              <>
-                {loaderData.posts.map((post) => (
-                  <PostCard
-                    id={post.post_id}
-                    key={post.post_id}
-                    title={post.title}
-                    author={post.author}
-                    authorAvatarUrl={post.author_avatar}
-                    category={post.topic}
-                    postedAt={post.created_at}
-                    votesCount={post.upvotes}
-                    replies={post.replies}
-                    isUpvoted={post.is_upvoted}
-                    isUsers={post.is_users}
-                    expanded={true}
-                  />
-                ))}
-              </>
-            ) : (
-              <BookNoResult message={"작성된 포스트가 없습니다."} />
-            )}
-          </div>
+    <main className="mx-auto w-full max-w-6xl px-lg pb-md pt-sm text-textPrimary">
+      <header className="mb-5 flex flex-wrap items-start justify-between gap-3 sm:mb-7">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
+            커뮤니티
+          </h1>
+          <p className="mt-2 text-sm text-textSecondary sm:text-base">
+            책과 음악에 관한 이야기를 나눠보세요.
+          </p>
         </div>
-        <aside className="order-1 min-w-0 rounded-2xl border border-borderGray bg-white p-sm lg:order-2 lg:col-span-2">
-          <Title2 className="hover:underline">
-            <Link to={`/community`}>Topics</Link>
-          </Title2>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 lg:flex-col lg:items-start">
-            {loaderData.topics.map((topic) => (
+        <Button asChild>
+          <Link to="/community/create">
+            <PenLine aria-hidden="true" /> 글 올리기
+          </Link>
+        </Button>
+      </header>
+
+      <section
+        aria-label="게시글 검색과 필터"
+        className="rounded-2xl border border-borderGray bg-white p-4 sm:p-5"
+      >
+        <Form
+          method="get"
+          action="/community"
+          key={JSON.stringify([keyword, sorting, topic])}
+          className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
+        >
+          {topic && <input type="hidden" name="topic" value={topic} />}
+          <label className="grid gap-1.5 text-sm font-medium">
+            글 제목
+            <input
+              type="search"
+              name="keyword"
+              defaultValue={keyword ?? ""}
+              maxLength={100}
+              placeholder="검색어를 입력해 주세요"
+              className="h-11 w-full rounded-lg border border-borderGray px-3"
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            정렬
+            <select
+              name="sorting"
+              defaultValue={sorting}
+              className="h-11 rounded-lg border border-borderGray bg-white px-3"
+            >
+              <option value="newest">최신순</option>
+              <option value="popular">추천 많은 순</option>
+              <option value="discussed">댓글 많은 순</option>
+            </select>
+          </label>
+          <Button type="submit" className="h-11">
+            <Search aria-hidden="true" /> 적용
+          </Button>
+        </Form>
+
+        <nav
+          aria-label="커뮤니티 주제"
+          className="mt-4 flex flex-wrap gap-2 border-t border-borderGray/60 pt-4"
+        >
+          {[{ slug: undefined, name: "전체" }, ...topics].map(
+            ({ slug, name }) => (
               <Button
                 asChild
-                variant={"link"}
-                key={topic.slug}
-                className={cn(
-                  "pl-0 text-md text-sub",
-                  currentTopic === topic.slug ? "underline" : ""
-                )}
+                size="sm"
+                variant={topic === slug ? "default" : "outline"}
+                key={slug ?? "all"}
               >
-                <Link to={`/community?topic=${topic.slug}`}>{topic.name}</Link>
+                <Link
+                  aria-current={topic === slug ? "true" : undefined}
+                  to={communityUrl({ ...filters, topic: slug, page: 1 })}
+                >
+                  {name}
+                </Link>
               </Button>
+            )
+          )}
+        </nav>
+      </section>
+
+      <section aria-labelledby="community-results" className="mt-6 sm:mt-8">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="community-results" className="break-words text-xl font-bold">
+            {keyword ? `‘${keyword}’ 검색 결과` : "게시글"}{" "}
+            <span className="text-sm text-sub">{total}건</span>
+          </h2>
+          {hasFilters && (
+            <Link
+              to="/community"
+              className="text-sm text-sub underline underline-offset-4"
+            >
+              필터 초기화
+            </Link>
+          )}
+        </div>
+
+        {posts.length > 0 ? (
+          <ul className="grid gap-3">
+            {posts.map((post) => (
+              <li key={post.post_id} className="min-w-0">
+                <PostCard
+                  id={post.post_id}
+                  title={post.title}
+                  author={post.author}
+                  authorAvatarUrl={post.author_avatar}
+                  category={post.topic}
+                  postedAt={post.created_at}
+                  votesCount={post.upvotes}
+                  replies={post.replies}
+                  isUpvoted={post.is_upvoted}
+                  isUsers={post.is_users}
+                  expanded={true}
+                />
+              </li>
             ))}
-          </div>
-        </aside>
-      </div>
-    </div>
+          </ul>
+        ) : (
+          <p
+            role="status"
+            className="rounded-2xl border border-borderGray bg-white px-4 py-9 text-center"
+          >
+            {hasFilters
+              ? "조건에 맞는 게시글이 없어요."
+              : "아직 게시글이 없어요."}
+          </p>
+        )}
+
+        {lastPage > 1 && (
+          <nav
+            aria-label="게시글 페이지"
+            className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-4"
+          >
+            {page > 1 && (
+              <Button asChild variant="outline">
+                <Link
+                  rel="prev"
+                  to={communityUrl({ ...filters, page: page - 1 })}
+                >
+                  <ChevronLeft aria-hidden="true" /> 이전
+                </Link>
+              </Button>
+            )}
+            <span className="px-2 text-sm" aria-current="page">
+              {page} / {lastPage} 페이지
+            </span>
+            {page < lastPage && (
+              <Button asChild variant="outline">
+                <Link
+                  rel="next"
+                  to={communityUrl({ ...filters, page: page + 1 })}
+                >
+                  다음 <ChevronRight aria-hidden="true" />
+                </Link>
+              </Button>
+            )}
+          </nav>
+        )}
+      </section>
+    </main>
   );
 }
