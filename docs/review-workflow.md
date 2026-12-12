@@ -18,7 +18,7 @@
 
 BookFeel의 Codex 설정에서 자동 검토가 활성화돼 있으면 PR을 열 때 Codex Plus 리뷰가 시작된다. `Publish Codex review receipt`는 Codex 봇의 완료 요약을 읽고 별도의 결과 댓글을 남긴다. 지적이 없어도 게시하며, 같은 PR에서 새 커밋의 리뷰가 완료되면 기존 결과 댓글을 갱신한다. 리뷰 한도나 설정 때문에 Codex가 완료 요약을 남기지 않으면 결과 댓글도 생성되지 않는다.
 
-GitHub Actions는 Codex를 호출하지 않는다. `GITHUB_TOKEN`으로 결과 댓글만 처리하며, PR 코드 실행이나 머지는 하지 않는다. 워크플로의 수동 실행은 PR 번호와 Codex 요약 댓글 ID를 받아 게시할 문구만 미리 보여준다.
+GitHub Actions는 Codex를 호출하지 않는다. `GITHUB_TOKEN`으로 결과 댓글만 처리하며, PR 코드 실행이나 머지는 하지 않는다. 워크플로의 수동 실행은 PR 번호와 Codex 요약 댓글 ID를 받아 기본적으로 게시할 문구를 미리 보여준다. 누락된 댓글을 보충하려면 `publish`를 선택한다.
 
 ## 비용과 연결
 

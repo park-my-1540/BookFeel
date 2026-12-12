@@ -5,13 +5,17 @@ on:
   workflow_dispatch:
     inputs:
       pr:
-        description: PR number for a read-only dry run
+        description: PR number with an existing Codex summary
         required: true
         type: number
       comment:
         description: Codex summary comment ID
         required: true
         type: string
+      publish:
+        description: Publish the receipt after checking the existing summary
+        type: boolean
+        default: false
 
 permissions: {}
 

@@ -33,8 +33,8 @@ export function readCompletedReview(comment) {
 }
 
 export async function publishReceipt({ event, dryRun, repository, api }) {
-  const pr = Number(dryRun ? event.inputs?.pr : event.issue?.number);
-  const commentId = Number(dryRun ? event.inputs?.comment : event.comment?.id);
+  const pr = Number(event.inputs?.pr ?? event.issue?.number);
+  const commentId = Number(event.inputs?.comment ?? event.comment?.id);
   if (
     ![pr, commentId].every((value) => Number.isSafeInteger(value) && value > 0)
   ) {
@@ -131,7 +131,9 @@ async function main() {
 
   const message = await publishReceipt({
     event,
-    dryRun: env.GITHUB_EVENT_NAME === "workflow_dispatch",
+    dryRun:
+      env.GITHUB_EVENT_NAME === "workflow_dispatch" &&
+      event.inputs?.publish !== "true",
     repository: env.GITHUB_REPOSITORY,
     api,
   });
