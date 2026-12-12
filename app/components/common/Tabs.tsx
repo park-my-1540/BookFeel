@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router";
 import { Body1 } from "@/components/ui/Typography";
 
 const tabItems = [
@@ -8,7 +7,7 @@ const tabItems = [
 ];
 
 export default function Tab() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
 
   return (
     <div className='flex gap-10'>
@@ -18,7 +17,7 @@ export default function Tab() {
         return (
           <Link
             key={to}
-            href={to}
+            to={to}
             className={
               isActive ? "border-b-2 border-primary" : "text-textSubtitle"
             }

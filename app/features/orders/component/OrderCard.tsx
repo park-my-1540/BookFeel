@@ -1,5 +1,6 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import { DateTime } from "luxon";
+import type { Order } from "../type";
 
 export function OrderCard({
   id,

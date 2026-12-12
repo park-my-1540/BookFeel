@@ -1,0 +1,49 @@
+name: Verify Page & Play
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/.env
+            !/.env.*
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test --if-present
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Start production build and verify public routes
+        run: npm run verify:smoke
+      - name: Write verification summary
+        if: always()
+        env:
+          CHECK_STATUS: ${{ job.status }}
+        run: |
+          {
+            echo "## Page & Play verification"
+            echo "Status: $CHECK_STATUS"
+            echo "Checked commit: $GITHUB_SHA"
+            echo "See job steps for typecheck, build and production route smoke results."
+            echo "External integrations and browser interactions require the PR evidence checklist."
+          } >> "$GITHUB_STEP_SUMMARY"
