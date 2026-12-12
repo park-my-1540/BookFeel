@@ -125,7 +125,7 @@ async function main() {
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok)
-      throw new Error(`GitHub API returned HTTP ${response.status}.`);
+      throw new Error(`GitHub API ${options.method ?? "GET"} returned HTTP ${response.status}.`);
     return response.json();
   }
 
