@@ -1,6 +1,6 @@
 import { redirect } from "react-router";
 import type { Route } from "./+types/my-profile-page";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { getUserProfileById } from "../queries";
 
 export const loader = async ({ request }: Route.LoaderArgs) => {

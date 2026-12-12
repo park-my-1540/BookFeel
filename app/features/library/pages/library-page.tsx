@@ -1,6 +1,5 @@
 import BookSearch from "@/features/search/components/SearchBarContainer";
 import {
-  ArrowUpRight,
   BookOpen,
   LibraryBig,
   MapPin,
@@ -9,22 +8,13 @@ import {
 import { useEffect } from "react";
 import { Form, Link, useNavigation, useSearchParams } from "react-router";
 import { LoadingButton } from "~/components/common/LoadingButton";
-import { Button } from "~/components/ui/button";
+import CatalogPage from "~/components/layout/CatalogPage";
 import { resolveAladinBook } from "~/features/books/services/resolveAladinBook.server";
 import { REGION_CODES } from "~/features/contants";
 import { useBookStore } from "~/store/bookStore";
 import RegionSelect from "../components/RegionSelect";
 import { fetchBookExists, fetchLibSrchByBook } from "../services/fetchLibrary";
 import type { Route } from "./+types/library-page";
-
-type LibraryItem = {
-  libCode: string;
-  libName: string;
-  address: string;
-  _error?: boolean;
-  loanAvailable?: boolean;
-  hasBook?: boolean;
-};
 
 export const loader = async ({ request }: Route.LoaderArgs) => {
   const url = new URL(request.url);
@@ -66,7 +56,7 @@ export default function LoanExplorerPage({ loaderData }: Route.ComponentProps) {
 
   const isSubmitting =
     navigation.state === "submitting" || navigation.state === "loading";
-  const items = (loaderData.items ?? []) as unknown as LibraryItem[];
+  const { items } = loaderData;
 
   const district = searchParams.get("dtl_region") ?? "전체";
   const regionLabel = REGION_CODES.find(
@@ -77,22 +67,12 @@ export default function LoanExplorerPage({ loaderData }: Route.ComponentProps) {
   const hasSearched = hasSelection && Boolean(regionParam);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-lg pb-md pt-sm text-textPrimary">
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 sm:mb-7">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
-            대출 가능한 도서관 찾기
-          </h1>
-          <p className="mt-2 text-sm text-textSecondary sm:text-base">
-            책과 지역을 선택하면 도서관별 소장·대출 상태를 확인할 수 있어요.
-          </p>
-        </div>
-        <Button variant="outline" asChild>
-          <Link to="/library/top-borrowed">
-            인기 대출 도서 <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
+    <CatalogPage
+      title="대출 가능한 도서관 찾기"
+      description="책과 지역을 선택하면 도서관별 소장·대출 상태를 확인할 수 있어요."
+      actionTo="/library/top-borrowed"
+      actionLabel="인기 대출 도서"
+    >
 
       <div className="grid items-start gap-4 md:grid-cols-2">
         <section className="min-w-0 rounded-2xl border border-borderGray bg-white p-4 sm:p-5">
@@ -232,6 +212,6 @@ export default function LoanExplorerPage({ loaderData }: Route.ComponentProps) {
           </ul>
         )}
       </section>
-    </main>
+    </CatalogPage>
   );
 }

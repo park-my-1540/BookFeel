@@ -1,4 +1,4 @@
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 
 export const checkUsernameExists = async (
   request: Request,

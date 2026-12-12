@@ -4,7 +4,7 @@ import { z } from "zod";
 import { Button } from "~/components/ui/button";
 import InputPair from "~/components/ui/input-pair";
 import { HeadingXL } from "~/components/ui/Typography";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import AuthButtons from "../components/auth-buttons";
 import { checkUsernameExists } from "../queries";
 import type { Route } from "./+types/join-page";

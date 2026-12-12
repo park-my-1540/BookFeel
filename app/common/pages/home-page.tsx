@@ -14,7 +14,7 @@ import type { BookCardItem } from "~/features/books/type";
 import { getCategories, getGeminiBooks } from "~/features/ideas/queries";
 import { getPlaylists } from "~/features/playlists/queries";
 import { getLoggedInUserId, getUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { submitKeywordToGemini } from "../services/generateBooksByGemeni";
 import type { Route } from "./+types/home-page";
 

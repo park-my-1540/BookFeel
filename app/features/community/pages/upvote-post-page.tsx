@@ -1,5 +1,5 @@
 import { getLoggedInUserId } from "~/features/users/queries";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { togglePostpvote } from "../mutations";
 import type { Route } from "./+types/post-page";
 

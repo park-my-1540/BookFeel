@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { redirect } from "react-router";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import type { Route } from "./+types/social-complete-page";
 
 const paramsSchema = z.object({

@@ -18,7 +18,7 @@ import { Body1, Body3, Caption } from "~/components/ui/Typography";
 import { Reply } from "~/features/community/components/reply";
 import { getLoggedInUserId, getUserId } from "~/features/users/queries";
 import { cn } from "~/lib/utils";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import AsideInfo from "../components/AsideInfo";
 import { createReply, deleteReply } from "../mutations";
 import { getPostById, getReplies } from "../queries";

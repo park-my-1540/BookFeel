@@ -1,9 +1,9 @@
 import BookListPanel from "@book/components/BookListPanel";
 import BookSearch from "@search/components/SearchBarContainer";
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect } from "react";
-import { Link, useNavigation } from "react-router";
-import { Button } from "~/components/ui/button";
+import { useNavigation } from "react-router";
+import CatalogPage from "~/components/layout/CatalogPage";
 import { useSearchHistory } from "~/features/search/hooks/useSearchHistory";
 import { useSearchOpen } from "~/features/search/hooks/useSearchOpen";
 import { fetchBooks } from "../services/fetchBooks";
@@ -39,22 +39,12 @@ export default function ListPage({ loaderData }: Route.ComponentProps) {
   }, [loaderData.keyword, addToHistory]);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-lg pb-md pt-sm text-textPrimary">
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 sm:mb-7">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
-            도서 검색
-          </h1>
-          <p className="mt-2 text-sm text-textSecondary sm:text-base">
-            책 제목, 저자, 출판사로 읽고 싶은 책을 찾아보세요.
-          </p>
-        </div>
-        <Button variant="outline" asChild>
-          <Link to="/library">
-            도서관 찾기 <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
+    <CatalogPage
+      title="도서 검색"
+      description="책 제목, 저자, 출판사로 읽고 싶은 책을 찾아보세요."
+      actionTo="/library"
+      actionLabel="도서관 찾기"
+    >
 
       <section className="min-w-0 rounded-2xl border border-borderGray bg-white p-4 sm:p-5">
         <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
@@ -70,6 +60,6 @@ export default function ListPage({ loaderData }: Route.ComponentProps) {
         isFetching={isLoading}
         searchFailed={loaderData.searchFailed}
       />
-    </main>
+    </CatalogPage>
   );
 }

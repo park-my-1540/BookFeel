@@ -6,7 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import InputPair from "~/components/ui/input-pair";
 import { Heading1, Small } from "~/components/ui/Typography";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import { updateUser, updateUserAvatar } from "../mutations";
 import { getLoggedInUserId, getUserProfileById } from "../queries";
 import type { Route } from "./+types/settings-page";

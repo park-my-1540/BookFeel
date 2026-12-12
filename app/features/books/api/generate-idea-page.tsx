@@ -1,5 +1,5 @@
 import { insertIdeas } from "~/features/ideas/mutaions";
-import { adminClient } from "~/supa-client";
+import { adminClient } from "~/supa-client.server";
 import type { Route } from "../../../+types/root";
 import { keywordPrompt } from "../prompts";
 import { booksByKeyword } from "../services/fetchBooks";

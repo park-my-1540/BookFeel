@@ -1,15 +1,9 @@
 import {
-  createBrowserClient,
   createServerClient,
   parseCookieHeader,
   serializeCookieHeader,
 } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
-
-export const browserClient = createBrowserClient<any>(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY!
-);
 
 export const makeSSRClient = (request: Request) => {
   const headers = new Headers();

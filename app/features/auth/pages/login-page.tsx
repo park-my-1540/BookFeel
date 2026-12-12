@@ -6,7 +6,7 @@ import { Loader2 } from "lucide-react";
 import { z } from "zod";
 import InputPair from "~/components/ui/input-pair";
 import { HeadingXL } from "~/components/ui/Typography";
-import { makeSSRClient } from "~/supa-client";
+import { makeSSRClient } from "~/supa-client.server";
 import AuthButtons from "../components/auth-buttons";
 export const meta: Route.MetaFunction = () => [{ title: "로그인" }];
 
